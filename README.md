@@ -38,18 +38,35 @@ Type: Fraunces for headings, Poppins for body text.
 - Plain CSS for the Bloomii palette and component styling
 - `localStorage` for cart, favourites and orders
 
-## Running it locally
+## Live site
 
-This repository holds the production build.
+The site is published with GitHub Pages from this repository's root:
+
+https://nadareda-dev.github.io/bloomii/
+
+## Source
+
+The React source project is in the [`bloomii/`](bloomii) folder: React components and pages under `bloomii/src`, the stylesheets under `bloomii/src/styles`, a small Express API under `bloomii/server`, and the shared shop rules in `bloomii/shared/shop.js`.
+
+To run it locally you need Node.js 18 or newer:
 
 ```bash
-# any static server works
-npx serve .
+cd bloomii
+npm install
+npm run dev
 ```
 
-Open the printed URL in a browser.
+`npm run dev` starts the site on http://localhost:5173 and the API on http://localhost:4000/api, with Vite proxying `/api` and `/images` to the API, so the site works on one address.
 
-## Links
+To run the built site from the API server instead:
 
-- Behance case study: (added after publishing)
-- Live site: GitHub Pages, served from this repository's root
+```bash
+npm run build
+npm start
+```
+
+The files at the top level of this repository (index.html, app.js, app.css) are the built version of that project, which is what GitHub Pages serves.
+
+## Case study
+
+The UI/UX case study is on Behance: https://www.behance.net/gallery/260251851/Bloomii-Gift-Box-App-UIUX-Case-Study
